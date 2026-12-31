@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Account — SmartScribe</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Andika:wght@400;700&family=Fragment+Mono&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link href="/css/styles.css" rel="stylesheet">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="ss-header">
+    <nav class="navbar navbar-expand-md py-3">
+      <div class="container">
+        <a href="/" class="d-flex align-items-center gap-2 text-decoration-none">
+          <div class="ss-brand-icon"><span class="material-symbols-outlined" aria-hidden="true">edit_note</span></div>
+          <div>
+            <div class="ss-brand-title">SmartScribe</div>
+            <div class="ss-brand-sub">Exam Assistance Platform</div>
+          </div>
+        </a>
+        <div class="d-flex align-items-center gap-3">
+          <a href="/" class="ss-nav-link d-none d-sm-inline">Home</a>
+          <a href="/login" class="btn btn-ss-outline">Sign In</a>
+          <a href="/register" class="btn btn-ss-primary">Register</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content" class="py-5">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-12 col-lg-8">
+          <section class="ss-card p-4 p-md-5">
+            <h1 class="h2 fw-bold mb-2">Create your SmartScribe account</h1>
+            <p class="mb-4" style="color: var(--ss-text-muted);">
+              Choose whether you are registering as a Student seeking exam assistance or a Volunteer offering support.
+            </p>
+
+            <div id="reg-alert" class="d-none mb-3"></div>
+
+            <form id="register-form" novalidate class="d-flex flex-column gap-4">
+              <fieldset>
+                <legend class="fs-6 ss-label mb-3">1. Choose your role <span class="text-danger">*</span></legend>
+                <div class="row g-3">
+                  <div class="col-12 col-md-6">
+                    <div id="role-student" class="ss-choice-card selected" role="button" tabindex="0" aria-pressed="true">
+                      <div class="d-flex justify-content-between align-items-center mb-2">
+                        <div class="d-flex align-items-center gap-2">
+                          <span class="material-symbols-outlined" style="color: var(--ss-primary);" aria-hidden="true">school</span>
+                          <span class="fw-bold fs-5">I am a Student</span>
+                        </div>
+                        <span id="check-student" class="material-symbols-outlined" style="color: var(--ss-primary);" aria-hidden="true">check_circle</span>
+                      </div>
+                      <p class="small mb-0" style="color: var(--ss-text-muted);">
+                        Submit exam assistance requests for a writer, reader, or both.
+                      </p>
+                    </div>
+                  </div>
+                  <div class="col-12 col-md-6">
+                    <div id="role-volunteer" class="ss-choice-card" role="button" tabindex="0" aria-pressed="false">
+                      <div class="d-flex justify-content-between align-items-center mb-2">
+                        <div class="d-flex align-items-center gap-2">
+                          <span class="material-symbols-outlined" style="color: var(--ss-secondary);" aria-hidden="true">volunteer_activism</span>
+                          <span class="fw-bold fs-5">I am a Volunteer</span>
+                        </div>
+                        <span id="check-volunteer" class="material-symbols-outlined text-secondary" aria-hidden="true">radio_button_unchecked</span>
+                      </div>
+                      <p class="small mb-0" style="color: var(--ss-text-muted);">
+                        Support students during exams after completing qualification verification.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </fieldset>
+
+              <div id="role-guidance" class="ss-alert ss-alert-info" role="status">
+                <span class="material-symbols-outlined" aria-hidden="true">info</span>
+                <span id="role-guidance-text">Student accounts can submit exam assistance requests immediately after signing in.</span>
+              </div>
+
+              <div class="row g-3">
+                <div class="col-12 col-md-6">
+                  <label for="reg-name" class="form-label ss-label">Full name <span class="text-danger">*</span></label>
+                  <input id="reg-name" type="text" class="form-control ss-input" required placeholder="e.g. Rohan Kulkarni">
+                </div>
+                <div class="col-12 col-md-6">
+                  <label for="reg-email" class="form-label ss-label">Email address <span class="text-danger">*</span></label>
+                  <input id="reg-email" type="email" class="form-control ss-input" required placeholder="rohan@college.edu">
+                </div>
+                <div class="col-12 col-md-6">
+                  <label for="reg-phone" class="form-label ss-label">Phone number <span class="text-danger">*</span></label>
+                  <input id="reg-phone" type="tel" class="form-control ss-input" required placeholder="+91 98200 12345">
+                </div>
+                <div class="col-12 col-md-6">
+                  <label for="reg-city" class="form-label ss-label">City <span class="text-danger">*</span></label>
+                  <input id="reg-city" type="text" class="form-control ss-input" required placeholder="e.g. Pune">
+                </div>
+                <div class="col-12 col-md-6">
+                  <label for="reg-password" class="form-label ss-label">Password <span class="text-danger">*</span></label>
+                  <input id="reg-password" type="password" class="form-control ss-input" required placeholder="Minimum 8 characters">
+                </div>
+                <div class="col-12 col-md-6">
+                  <label for="reg-confirm" class="form-label ss-label">Confirm password <span class="text-danger">*</span></label>
+                  <input id="reg-confirm" type="password" class="form-control ss-input" required placeholder="Re-enter password">
+                </div>
+              </div>
+
+              <div class="form-check">
+                <input id="reg-agree" class="form-check-input" type="checkbox" style="width: 1.2rem; height: 1.2rem;" required>
+                <label class="form-check-label ms-1" for="reg-agree">
+                  I agree to SmartScribe's Academic Integrity &amp; Accessibility Code of Conduct.
+                </label>
+              </div>
+
+              <button type="submit" id="reg-submit" class="btn btn-ss-primary w-100 py-3">
+                <span class="material-symbols-outlined" aria-hidden="true">person_add</span>
+                <span>Create Account</span>
+              </button>
+            </form>
+
+            <hr class="my-4">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+              <span style="color: var(--ss-text-muted);">Already have an account?</span>
+              <a href="/login" class="fw-bold" style="color: var(--ss-primary);">Sign In</a>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="ss-footer">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-3">
+      <div>
+        <div class="ss-label">SmartScribe</div>
+        <div class="small" style="color: var(--ss-text-muted);">Making Exam Assistance Simple and Accessible.</div>
+      </div>
+      <span class="small fw-bold" style="color: var(--ss-text-muted);">High-Contrast 16px+ UI</span>
+    </div>
+  </footer>
+
+  <script src="/js/common.js"></script>
+  <script>
+    let selectedRole = new URLSearchParams(window.location.search).get('role') === 'volunteer' ? 'volunteer' : 'student';
+
+    function selectRole(role) {
+      selectedRole = role;
+      const sCard = document.getElementById('role-student');
+      const vCard = document.getElementById('role-volunteer');
+      const sCheck = document.getElementById('check-student');
+      const vCheck = document.getElementById('check-volunteer');
+      const guidance = document.getElementById('role-guidance-text');
+
+      if (role === 'student') {
+        sCard.classList.add('selected');
+        sCard.setAttribute('aria-pressed', 'true');
+        sCheck.textContent = 'check_circle';
+        sCheck.style.color = 'var(--ss-primary)';
+        vCard.classList.remove('selected');
+        vCard.setAttribute('aria-pressed', 'false');
+        vCheck.textContent = 'radio_button_unchecked';
+        vCheck.style.color = '';
+        guidance.textContent = 'Student accounts can submit exam assistance requests immediately after signing in.';
+      } else {
+        vCard.classList.add('selected');
+        vCard.setAttribute('aria-pressed', 'true');
+        vCheck.textContent = 'check_circle';
+        vCheck.style.color = 'var(--ss-primary)';
+        sCard.classList.remove('selected');
+        sCard.setAttribute('aria-pressed', 'false');
+        sCheck.textContent = 'radio_button_unchecked';
+        sCheck.style.color = '';
+        guidance.textContent = 'Volunteers will complete their profile, upload qualification proof (PDF/JPG/PNG, max 2 MB), and wait for admin verification before matching.';
+      }
+    }
+
+    ['student', 'volunteer'].forEach((role) => {
+      const card = document.getElementById('role-' + role);
+      card.addEventListener('click', () => selectRole(role));
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          selectRole(role);
+        }
+      });
+    });
+
+    selectRole(selectedRole);
+
+    document.getElementById('register-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      hideBanner('reg-alert');
+
+      const payload = {
+        role: selectedRole,
+        full_name: document.getElementById('reg-name').value.trim(),
+        email: document.getElementById('reg-email').value.trim(),
+        phone: document.getElementById('reg-phone').value.trim(),
+        city: document.getElementById('reg-city').value.trim(),
+        password: document.getElementById('reg-password').value,
+        confirm_password: document.getElementById('reg-confirm').value,
+        agree_terms: document.getElementById('reg-agree').checked
+      };
+
+      if (payload.full_name.length < 2) return showBanner('reg-alert', 'Please enter your full name.', 'error');
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.email)) return showBanner('reg-alert', 'Please enter a valid email address.', 'error');
+      if (payload.phone.length < 7) return showBanner('reg-alert', 'Please enter a valid phone number.', 'error');
+      if (payload.city.length < 2) return showBanner('reg-alert', 'Please enter your city for exam centre matching.', 'error');
+      if (payload.password.length < 8) return showBanner('reg-alert', 'Password must be at least 8 characters long.', 'error');
+      if (payload.password !== payload.confirm_password) return showBanner('reg-alert', 'Passwords do not match.', 'error');
+      if (!payload.agree_terms) return showBanner('reg-alert', 'Please agree to the Academic Integrity & Accessibility Code of Conduct.', 'error');
+
+      const btn = document.getElementById('reg-submit');
+      btn.disabled = true;
+      try {
+        const data = await apiFetch('/api/auth/register', { method: 'POST', body: payload });
+        showBanner('reg-alert', data.message + ' Redirecting to sign in...', 'success');
+        setTimeout(() => { window.location.href = '/login'; }, 1000);
+      } catch (err) {
+        showBanner('reg-alert', err.message, 'error');
+        btn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

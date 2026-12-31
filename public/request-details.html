@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Request Details — SmartScribe</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Andika:wght@400;700&family=Fragment+Mono&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link href="/css/styles.css" rel="stylesheet">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="ss-header">
+    <nav class="navbar navbar-expand-md py-3">
+      <div class="container">
+        <a href="/student/dashboard" class="d-flex align-items-center gap-2 text-decoration-none">
+          <div class="ss-brand-icon"><span class="material-symbols-outlined" aria-hidden="true">edit_note</span></div>
+          <div>
+            <div class="ss-brand-title">SmartScribe</div>
+            <div class="ss-brand-sub">Student Portal</div>
+          </div>
+        </a>
+        <div class="d-flex align-items-center gap-3">
+          <a href="/student/dashboard" class="ss-nav-link">Dashboard</a>
+          <a href="/student/requests/new" class="ss-nav-link">New Request</a>
+          <span id="nav-user-name" class="small fw-bold d-none d-md-inline" style="color: var(--ss-text-muted);">Student</span>
+          <button type="button" data-logout-btn class="btn btn-ss-outline btn-sm py-1 px-3" style="min-height: 36px;">Sign Out</button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content" class="py-4 py-md-5">
+    <div class="container">
+      <a href="/student/dashboard" class="d-inline-flex align-items-center gap-1 fw-bold mb-3" style="color: var(--ss-primary);">
+        <span class="material-symbols-outlined icon-sm" aria-hidden="true">arrow_back</span>
+        Back to Dashboard
+      </a>
+
+      <div id="rd-alert" class="d-none mb-3"></div>
+
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+        <div class="d-flex flex-wrap align-items-center gap-3">
+          <h1 id="rd-title" class="h2 fw-bold mb-0">Loading request...</h1>
+          <span id="rd-code" class="ss-mono px-3 py-1 rounded bg-light border"></span>
+        </div>
+        <div id="rd-status"></div>
+      </div>
+
+      <div class="row g-4">
+        <!-- Left column: Timeline & Exam Info -->
+        <div class="col-12 col-lg-7 d-flex flex-column gap-4">
+          <section class="ss-card p-4">
+            <h2 class="h4 fw-bold mb-4">Status Timeline</h2>
+            <ol id="rd-timeline" class="list-unstyled d-flex flex-column gap-3 mb-0"></ol>
+          </section>
+
+          <section class="ss-card p-4">
+            <h2 class="h4 fw-bold mb-3">Exam Information</h2>
+            <dl id="rd-exam-info" class="row g-3 mb-0"></dl>
+          </section>
+
+          <section id="rd-actions-card" class="ss-card p-4 d-none">
+            <h2 class="h5 fw-bold mb-3">Request Actions</h2>
+            <div id="rd-actions" class="d-flex flex-wrap gap-2"></div>
+          </section>
+        </div>
+
+        <!-- Right column: Assigned Volunteer & Backup Status -->
+        <div class="col-12 col-lg-5 d-flex flex-column gap-4">
+          <section class="ss-card p-4">
+            <div class="d-flex justify-content-between align-items-center gap-2 mb-3">
+              <h2 class="h4 fw-bold mb-0">Assigned Volunteer</h2>
+              <span id="rd-vol-badge"></span>
+            </div>
+            <div id="rd-volunteer-body" style="color: var(--ss-text-muted);">No volunteer confirmed yet.</div>
+          </section>
+
+          <section class="ss-card p-4">
+            <div class="d-flex justify-content-between align-items-center gap-2 mb-3">
+              <h2 class="h4 fw-bold mb-0">Backup Status</h2>
+              <span id="rd-bk-badge" class="ss-badge ss-badge-info">Up to 3 Backups</span>
+            </div>
+            <div id="rd-backups-body" style="color: var(--ss-text-muted);">Loading backup coverage...</div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="ss-footer">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
+      <span class="ss-label">SmartScribe</span>
+      <span class="small" style="color: var(--ss-text-muted);">Making Exam Assistance Simple and Accessible.</span>
+    </div>
+  </footer>
+
+  <script src="/js/common.js"></script>
+  <script>
+    const requestId = window.location.pathname.split('/').pop();
+
+    async function loadDetails() {
+      try {
+        const data = await apiFetch(`/api/student/requests/${requestId}`);
+        const r = data.request;
+        document.getElementById('rd-title').textContent = `${r.exam_name} — ${r.subject}`;
+        document.getElementById('rd-code').textContent = r.request_code;
+        document.getElementById('rd-status').innerHTML = statusBadgeHtml(r.status);
+
+        // Timeline
+        const tlEl = document.getElementById('rd-timeline');
+        tlEl.innerHTML = data.timeline.map((ev) => {
+          const styleMap = {
+            done: { bg: 'var(--ss-success-container)', color: 'var(--ss-on-success-container)', border: 'var(--ss-success)', icon: 'check' },
+            active: { bg: 'var(--ss-secondary-container)', color: 'var(--ss-on-secondary-container)', border: 'var(--ss-secondary)', icon: 'schedule' },
+            warning: { bg: 'var(--ss-warning-container)', color: 'var(--ss-on-warning-container)', border: 'var(--ss-warning)', icon: 'warning' },
+            error: { bg: 'var(--ss-error-container)', color: 'var(--ss-on-error-container)', border: 'var(--ss-error)', icon: 'error' }
+          };
+          const st = styleMap[ev.event_state] || styleMap.done;
+          return `
+            <li class="d-flex align-items-start gap-3">
+              <div class="ss-timeline-icon" style="background:${st.bg};color:${st.color};border-color:${st.border};">
+                <span class="material-symbols-outlined icon-sm" aria-hidden="true">${st.icon}</span>
+              </div>
+              <div>
+                <div class="fw-bold">${escapeHtml(ev.event_title)}</div>
+                <div class="small" style="color: var(--ss-text-muted);">${formatDateTimeDisplay(ev.created_at)} · ${escapeHtml(ev.event_detail)}</div>
+              </div>
+            </li>`;
+        }).join('');
+
+        // Exam Info
+        document.getElementById('rd-exam-info').innerHTML = `
+          <div class="col-12 col-sm-6">
+            <dt class="small fw-bold" style="color: var(--ss-text-muted);">Date &amp; Session</dt>
+            <dd class="mb-0">${formatDateDisplay(r.exam_date)} · ${escapeHtml(SESSION_LABELS[r.session_slot] || r.session_slot)}</dd>
+          </div>
+          <div class="col-12 col-sm-6">
+            <dt class="small fw-bold" style="color: var(--ss-text-muted);">City &amp; Centre</dt>
+            <dd class="mb-0">${escapeHtml(r.city)} · ${escapeHtml(r.exam_centre)}</dd>
+          </div>
+          <div class="col-12 col-sm-6">
+            <dt class="small fw-bold" style="color: var(--ss-text-muted);">Assistance Type</dt>
+            <dd class="mb-0">${escapeHtml(ASSISTANCE_LABELS[r.assistance_type] || r.assistance_type)}</dd>
+          </div>
+          <div class="col-12 col-sm-6">
+            <dt class="small fw-bold" style="color: var(--ss-text-muted);">Language &amp; Level</dt>
+            <dd class="mb-0">${escapeHtml(r.exam_language)} · ${escapeHtml(LEVEL_LABELS[r.education_level] || r.education_level)}</dd>
+          </div>`;
+
+        // Volunteer card (contact shown ONLY after Accepted / Completed)
+        const vBody = document.getElementById('rd-volunteer-body');
+        const vBadge = document.getElementById('rd-vol-badge');
+        if (data.primaryVolunteer) {
+          const v = data.primaryVolunteer;
+          vBadge.innerHTML = `<span class="ss-badge ss-badge-success"><span class="material-symbols-outlined icon-sm" aria-hidden="true">verified_user</span>Verified</span>`;
+          const contactHtml = (v.email || v.phone)
+            ? `<div class="mt-3 p-3 rounded border" style="background: var(--ss-success-container); border-color: var(--ss-success) !important;">
+                 <div class="small fw-bold mb-1" style="color: var(--ss-on-success-container);">Contact Details (Unlocked)</div>
+                 <div class="small">Phone: <strong>${escapeHtml(v.phone)}</strong></div>
+                 <div class="small">Email: <strong>${escapeHtml(v.email)}</strong></div>
+               </div>`
+            : `<div class="mt-3 small" style="color: var(--ss-text-muted);">Contact details will appear after volunteer acceptance.</div>`;
+
+          vBody.innerHTML = `
+            <div class="fs-5 fw-bold text-dark">${escapeHtml(v.full_name)}</div>
+            <div class="small mb-3">${escapeHtml(v.qualification_label)} · ${escapeHtml(v.city)}</div>
+            <dl class="row g-2 border-top pt-3 mb-0 small">
+              <dt class="col-5 text-muted">Languages</dt>
+              <dd class="col-7 text-end text-dark mb-0">${escapeHtml(v.languages.join(', '))}</dd>
+              <dt class="col-5 text-muted">Completed Exams</dt>
+              <dd class="col-7 text-end text-dark mb-0">${v.completed_count} exams (${v.avg_rating.toFixed(1)} ★)</dd>
+            </dl>
+            ${contactHtml}`;
+        } else {
+          vBadge.innerHTML = `<span class="ss-badge ss-badge-warning">Pending</span>`;
+          vBody.innerHTML = `<p class="mb-0 small">No volunteer has accepted yet. Contact details are kept private until acceptance.</p>`;
+        }
+
+        // Backups
+        const bkBody = document.getElementById('rd-backups-body');
+        if (data.backups.length === 0) {
+          bkBody.innerHTML = `<p class="mb-0 small">No backups currently queued for this request.</p>`;
+        } else {
+          bkBody.innerHTML = data.backups.map((b) => `
+            <div class="p-3 rounded border mb-2 bg-light">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <strong>#${b.rank_order} ${escapeHtml(b.full_name)}</strong>
+                <span class="ss-badge ${b.status === 'accepted' ? 'ss-badge-success' : 'ss-badge-info'}">${b.status === 'accepted' ? 'Standby Confirmed' : 'Offer Sent'}</span>
+              </div>
+              <div class="small mt-1">${escapeHtml(b.qualification_label || '')} · ${escapeHtml(b.languages.join(', '))}</div>
+            </div>`).join('');
+        }
+
+        // Actions
+        const actions = [];
+        if (r.status === 'Accepted') {
+          actions.push(`<button type="button" id="btn-confirm-complete" class="btn btn-ss-secondary"><span class="material-symbols-outlined icon-sm" aria-hidden="true">task_alt</span>Confirm Completion</button>`);
+        }
+        if (r.status === 'Completed' && !data.feedback) {
+          actions.push(`<a href="/student/requests/${r.id}/feedback" class="btn btn-ss-secondary"><span class="material-symbols-outlined icon-sm" aria-hidden="true">star</span>Leave Feedback</a>`);
+        }
+        if (['Pending', 'Offered', 'Accepted', 'No Volunteer Found'].includes(r.status)) {
+          actions.push(`<button type="button" id="btn-cancel-req" class="btn btn-ss-danger-outline"><span class="material-symbols-outlined icon-sm" aria-hidden="true">cancel</span>Cancel Request</button>`);
+        }
+        const actionsCard = document.getElementById('rd-actions-card');
+        if (actions.length > 0) {
+          actionsCard.classList.remove('d-none');
+          document.getElementById('rd-actions').innerHTML = actions.join('');
+          const compBtn = document.getElementById('btn-confirm-complete');
+          if (compBtn) compBtn.addEventListener('click', confirmCompletion);
+          const cancelBtn = document.getElementById('btn-cancel-req');
+          if (cancelBtn) cancelBtn.addEventListener('click', cancelRequest);
+        } else {
+          actionsCard.classList.add('d-none');
+        }
+      } catch (err) {
+        showBanner('rd-alert', err.message, 'error');
+      }
+    }
+
+    async function confirmCompletion() {
+      try {
+        const res = await apiFetch(`/api/student/requests/${requestId}/confirm-completion`, { method: 'POST' });
+        showBanner('rd-alert', res.message, 'success');
+        loadDetails();
+      } catch (err) {
+        showBanner('rd-alert', err.message, 'error');
+      }
+    }
+
+    async function cancelRequest() {
+      if (!confirm('Are you sure you want to cancel this exam request?')) return;
+      try {
+        const res = await apiFetch(`/api/student/requests/${requestId}/cancel`, { method: 'POST' });
+        showBanner('rd-alert', res.message, 'warning');
+        loadDetails();
+      } catch (err) {
+        showBanner('rd-alert', err.message, 'error');
+      }
+    }
+
+    loadCurrentUser();
+    loadDetails();
+  </script>
+</body>
+</html>

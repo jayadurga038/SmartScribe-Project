@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Dashboard — SmartScribe</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Andika:wght@400;700&family=Fragment+Mono&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link href="/css/styles.css" rel="stylesheet">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="ss-header">
+    <nav class="navbar navbar-expand-md py-3">
+      <div class="container">
+        <a href="/student/dashboard" class="d-flex align-items-center gap-2 text-decoration-none">
+          <div class="ss-brand-icon"><span class="material-symbols-outlined" aria-hidden="true">edit_note</span></div>
+          <div>
+            <div class="ss-brand-title">SmartScribe</div>
+            <div class="ss-brand-sub">Student Portal</div>
+          </div>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#stuNav" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end mt-3 mt-md-0" id="stuNav">
+          <div class="d-flex flex-column flex-md-row align-items-md-center gap-3">
+            <a href="/student/dashboard" class="ss-nav-link active" aria-current="page">Dashboard</a>
+            <a href="/student/requests/new" class="ss-nav-link">New Request</a>
+            <span class="border-start ps-md-3 d-flex align-items-center gap-2">
+              <span id="nav-user-name" class="small fw-bold" style="color: var(--ss-text-muted);">Student</span>
+              <button type="button" data-logout-btn class="btn btn-ss-outline btn-sm py-1 px-3" style="min-height: 36px;">Sign Out</button>
+            </span>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content" class="py-4 py-md-5">
+    <div class="container">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+        <div>
+          <h1 class="h2 fw-bold mb-1">Your Exam Requests</h1>
+          <p class="mb-0" style="color: var(--ss-text-muted);">Track volunteer matching, backup coverage, and exam centre details in one place.</p>
+        </div>
+        <a href="/student/requests/new" class="btn btn-ss-primary">
+          <span class="material-symbols-outlined" aria-hidden="true">add_circle</span>
+          <span>New Request</span>
+        </a>
+      </div>
+
+      <!-- Summary Metrics -->
+      <div class="row g-3 mb-4">
+        <div class="col-12 col-md-4">
+          <div class="ss-card p-4 d-flex justify-content-between align-items-center">
+            <div>
+              <div class="small fw-bold" style="color: var(--ss-text-muted);">Active Requests</div>
+              <div id="metric-active" class="display-6 fw-bold ss-mono" style="color: var(--ss-primary);">0</div>
+            </div>
+            <div class="ss-metric-icon" style="background: var(--ss-secondary-container); color: var(--ss-on-secondary-container);">
+              <span class="material-symbols-outlined" aria-hidden="true">assignment</span>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-4">
+          <div class="ss-card p-4 d-flex justify-content-between align-items-center">
+            <div>
+              <div class="small fw-bold" style="color: var(--ss-text-muted);">Confirmed Volunteers</div>
+              <div id="metric-confirmed" class="display-6 fw-bold ss-mono" style="color: var(--ss-success);">0</div>
+            </div>
+            <div class="ss-metric-icon" style="background: var(--ss-success-container); color: var(--ss-on-success-container);">
+              <span class="material-symbols-outlined" aria-hidden="true">verified_user</span>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-4">
+          <div class="ss-card p-4 d-flex justify-content-between align-items-center">
+            <div>
+              <div class="small fw-bold" style="color: var(--ss-text-muted);">Completed Exams</div>
+              <div id="metric-completed" class="display-6 fw-bold ss-mono">0</div>
+            </div>
+            <div class="ss-metric-icon" style="background: var(--ss-surface-mid); color: var(--ss-primary);">
+              <span class="material-symbols-outlined" aria-hidden="true">task_alt</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="dash-alert" class="d-none mb-3"></div>
+
+      <!-- Filter Tabs -->
+      <div class="mb-4">
+        <div class="ss-tabs" role="tablist" aria-label="Filter requests">
+          <button type="button" class="ss-tab-btn active" data-filter="all">All Requests (<span id="tab-all-count">0</span>)</button>
+          <button type="button" class="ss-tab-btn" data-filter="active">Active</button>
+          <button type="button" class="ss-tab-btn" data-filter="completed">Completed</button>
+        </div>
+      </div>
+
+      <div id="requests-grid" class="row g-4"></div>
+
+      <div id="empty-state" class="ss-card p-5 text-center d-none">
+        <span class="material-symbols-outlined icon-xl mb-2" style="color: var(--ss-secondary);" aria-hidden="true">assignment_add</span>
+        <h2 class="h4 fw-bold">No exam requests found</h2>
+        <p style="color: var(--ss-text-muted);">Submit your first exam assistance request to get matched with a verified volunteer.</p>
+        <a href="/student/requests/new" class="btn btn-ss-primary">Create New Request</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="ss-footer">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
+      <div>
+        <div class="ss-label">SmartScribe</div>
+        <div class="small" style="color: var(--ss-text-muted);">Making Exam Assistance Simple and Accessible.</div>
+      </div>
+      <span class="small fw-bold" style="color: var(--ss-text-muted);">High-Contrast 16px+ UI</span>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="/js/common.js"></script>
+  <script>
+    let allRequests = [];
+    let activeFilter = 'all';
+
+    function renderRequests() {
+      const grid = document.getElementById('requests-grid');
+      const empty = document.getElementById('empty-state');
+      const list = allRequests.filter((r) => {
+        if (activeFilter === 'active') return ['Pending', 'Offered', 'Accepted', 'No Volunteer Found'].includes(r.status);
+        if (activeFilter === 'completed') return r.status === 'Completed';
+        return true;
+      });
+
+      if (list.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('d-none');
+        return;
+      }
+      empty.classList.add('d-none');
+
+      grid.innerHTML = list.map((r) => {
+        const footerLeft = r.status === 'Completed'
+          ? (r.feedback_rating
+              ? `<span class="small fw-bold" style="color: var(--ss-success);">Rated ${r.feedback_rating}/5 ★</span>`
+              : `<span class="small fw-bold" style="color: var(--ss-text-muted);">Rate your experience</span>`)
+          : r.backup_name
+            ? `<span class="small fw-bold" style="color: var(--ss-secondary);">Backup: ${escapeHtml(r.backup_name)}</span>`
+            : r.offered_count > 0
+              ? `<span class="small" style="color: var(--ss-text-muted);">${r.offered_count} volunteer(s) notified</span>`
+              : `<span class="small" style="color: var(--ss-text-muted);">${escapeHtml(r.volunteer_name || 'Awaiting match')}</span>`;
+
+        const actionBtn = r.status === 'Completed' && !r.feedback_rating
+          ? `<a href="/student/requests/${r.id}/feedback" class="btn btn-ss-secondary btn-sm py-2 px-3">
+               <span class="material-symbols-outlined icon-sm" aria-hidden="true">star</span>
+               <span>Leave Feedback</span>
+             </a>`
+          : `<a href="/student/requests/${r.id}" class="btn ${r.status === 'Accepted' ? 'btn-ss-primary' : 'btn-ss-outline'} btn-sm py-2 px-3">
+               <span>View Details</span>
+               <span class="material-symbols-outlined icon-sm" aria-hidden="true">arrow_forward</span>
+             </a>`;
+
+        return `
+          <div class="col-12 col-lg-6">
+            <article class="ss-card p-4 h-100 d-flex flex-column justify-content-between gap-3">
+              <div>
+                <div class="d-flex justify-content-between align-items-center gap-2 mb-2 flex-wrap">
+                  <span class="ss-mono small" style="color: var(--ss-text-muted);">${escapeHtml(r.request_code)}</span>
+                  ${statusBadgeHtml(r.status)}
+                </div>
+                <h2 class="h5 fw-bold mb-1">${escapeHtml(r.exam_name)} — ${escapeHtml(r.subject)}</h2>
+                <div class="small mb-3" style="color: var(--ss-text-muted);">
+                  ${escapeHtml(ASSISTANCE_LABELS[r.assistance_type] || r.assistance_type)} · ${escapeHtml(r.exam_language)}
+                </div>
+                <div class="row g-2 border-top pt-3">
+                  <div class="col-6">
+                    <div class="small fw-bold" style="color: var(--ss-text-muted);">Date &amp; Session</div>
+                    <div class="small">${formatDateDisplay(r.exam_date)} · ${escapeHtml(SESSION_SHORT[r.session_slot] || r.session_slot)}</div>
+                  </div>
+                  <div class="col-6">
+                    <div class="small fw-bold" style="color: var(--ss-text-muted);">City &amp; Centre</div>
+                    <div class="small">${escapeHtml(r.city)} · ${escapeHtml(r.exam_centre)}</div>
+                  </div>
+                </div>
+              </div>
+              <div class="d-flex justify-content-between align-items-center gap-2 pt-2 flex-wrap">
+                ${footerLeft}
+                ${actionBtn}
+              </div>
+            </article>
+          </div>`;
+      }).join('');
+    }
+
+    document.querySelectorAll('[data-filter]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeFilter = btn.dataset.filter;
+        document.querySelectorAll('[data-filter]').forEach((b) => b.classList.toggle('active', b === btn));
+        renderRequests();
+      });
+    });
+
+    async function loadStudentRequests() {
+      try {
+        const data = await apiFetch('/api/student/requests');
+        allRequests = data.requests || [];
+        document.getElementById('metric-active').textContent = data.summary.active;
+        document.getElementById('metric-confirmed').textContent = data.summary.confirmed;
+        document.getElementById('metric-completed').textContent = data.summary.completed;
+        document.getElementById('tab-all-count').textContent = allRequests.length;
+        renderRequests();
+      } catch (err) {
+        showBanner('dash-alert', err.message, 'error');
+      }
+    }
+
+    (async () => {
+      await loadCurrentUser();
+      await loadStudentRequests();
+      // Auto-refresh so Admin approvals/rejections reflect on the Student dashboard automatically
+      setInterval(() => {
+        if (!document.hidden) loadStudentRequests();
+      }, 15000);
+    })();
+  </script>
+</body>
+</html>

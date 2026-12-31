@@ -1,0 +1,388 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>New Exam Request — SmartScribe</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#146C2E',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#0F5323',
+        'warning': '#9A4D00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#002655',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#133C75',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#00696D',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D2F4F6',
+        'light-on-secondary-container': '#003739',
+        'light-tertiary': '#431D00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#642E00',
+        'light-on-tertiary-container': '#FFE8D6',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F5F7FA',
+        'light-on-background': '#1A1B20',
+        'light-surface': '#F5F7FA',
+        'light-surface-dim': '#DAD9DF',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F0F2F6',
+        'light-surface-container': '#E8EBF1',
+        'light-surface-container-high': '#E0E4EC',
+        'light-surface-container-highest': '#D8DCE6',
+        'light-on-surface': '#1A1B20',
+        'light-surface-variant': '#E0E2ED',
+        'light-on-surface-variant': '#434750',
+        'light-outline': '#5B5E68',
+        'light-outline-variant': '#C3C6D1',
+        'light-inverse-surface': '#2F3035',
+        'light-inverse-on-surface': '#F1F0F6',
+        'light-inverse-primary': '#ABC7FF',
+        'dark-primary': '#ABC7FF',
+        'dark-on-primary': '#002F66',
+        'dark-primary-container': '#133C75',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#81D4D8',
+        'dark-on-secondary': '#003739',
+        'dark-secondary-container': '#006F73',
+        'dark-on-secondary-container': '#9BEEF2',
+        'dark-tertiary': '#FFB688',
+        'dark-on-tertiary': '#512400',
+        'dark-tertiary-container': '#642E00',
+        'dark-on-tertiary-container': '#FFE8D6',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#121317',
+        'dark-on-background': '#E2E2E7',
+        'dark-surface': '#121317',
+        'dark-surface-dim': '#121317',
+        'dark-surface-bright': '#38393D',
+        'dark-surface-container-lowest': '#0D0E12',
+        'dark-surface-container-low': '#1A1B20',
+        'dark-surface-container': '#1E2024',
+        'dark-surface-container-high': '#282A2E',
+        'dark-surface-container-highest': '#333539',
+        'dark-on-surface': '#E2E2E7',
+        'dark-surface-variant': '#434750',
+        'dark-on-surface-variant': '#C3C6D1',
+        'dark-outline': '#8D909B',
+        'dark-outline-variant': '#434750',
+        'dark-inverse-surface': '#E2E2E7',
+        'dark-inverse-on-surface': '#2F3035',
+        'dark-inverse-primary': '#3B5E99',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Atkinson Hyperlegible"', 'sans-serif'],
+        'headline': ['"Atkinson Hyperlegible"', 'sans-serif'],
+        'title': ['"Atkinson Hyperlegible"', 'sans-serif'],
+        'body': ['"Andika"', 'sans-serif'],
+        'label': ['"Atkinson Hyperlegible"', 'sans-serif'],
+        'mono': ['"Fragment Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fragment+Mono&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body text-body-md antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Shared Student Header -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-page-margin py-gutter-md flex items-center justify-between gap-gutter-lg">
+        <a href="../home-desktop/HomeDesktop.html" class="flex items-center gap-gutter-sm rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
+          <div class="w-11 h-11 rounded bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined" aria-hidden="true">edit_note</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-lg text-light-primary" data-design-text-token="title-lg">SmartScribe</span>
+            <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Student Portal</span>
+          </div>
+        </a>
+
+        <nav aria-label="Student navigation" class="hidden md:flex items-center gap-gutter-lg">
+          <a href="../student-dashboard-desktop/StudentDashboardDesktop.html" class="px-gutter-sm py-gutter-xs rounded font-label text-label-lg text-light-on-surface hover:text-light-primary">
+            <span data-design-text-token="label-lg">Dashboard</span>
+          </a>
+          <a href="../new-request-desktop/NewRequestDesktop.html" aria-current="page" class="px-gutter-sm py-gutter-xs rounded font-label text-label-lg text-light-primary underline decoration-2 underline-offset-8">
+            <span data-design-text-token="label-lg">New Request</span>
+          </a>
+          <a href="../feedback-desktop/FeedbackDesktop.html" class="px-gutter-sm py-gutter-xs rounded font-label text-label-lg text-light-on-surface hover:text-light-primary">
+            <span data-design-text-token="label-lg">Feedback</span>
+          </a>
+          <div class="flex items-center gap-gutter-sm pl-gutter-md border-l border-light-outline-variant">
+            <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Ananya Sharma</span>
+            <a href="../home-desktop/HomeDesktop.html" class="px-gutter-md py-gutter-xs rounded border border-light-outline text-light-on-surface font-label text-label-md hover:bg-light-surface-container-low">
+              <span data-design-text-token="label-md">Sign Out</span>
+            </a>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1 py-section">
+      <div class="max-w-7xl mx-auto px-page-margin">
+        <div class="grid grid-cols-12 gap-gutter-lg">
+          <div class="col-span-12 lg:col-span-8 lg:col-start-3">
+            <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md md:p-gutter-xl shadow-sm flex flex-col gap-gutter-xl">
+              <header class="flex flex-col gap-gutter-xs">
+                <h1 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">
+                  New Exam Assistance Request
+                </h1>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                  Provide your exam schedule and accommodation preferences so we can match a verified volunteer.
+                </p>
+              </header>
+
+              <!-- State Preview Bar -->
+              <div class="flex flex-wrap items-center gap-gutter-xs p-gutter-xs rounded bg-light-surface-container-low border border-light-outline-variant self-start" role="group" aria-label="Form state preview">
+                <button type="button" id="nr-btn-default" onclick="setNrState(&#39;default&#39;)" class="px-gutter-md py-gutter-xs rounded bg-light-primary text-light-on-primary font-label text-label-md">Default</button>
+                <button type="button" id="nr-btn-error" onclick="setNrState(&#39;error&#39;)" class="px-gutter-md py-gutter-xs rounded text-light-on-surface hover:bg-light-surface-container font-label text-label-md">Error State</button>
+                <button type="button" id="nr-btn-success" onclick="setNrState(&#39;success&#39;)" class="px-gutter-md py-gutter-xs rounded text-light-on-surface hover:bg-light-surface-container font-label text-label-md">Success State</button>
+              </div>
+
+              <!-- Error Alert -->
+              <div id="nr-error" hidden role="alert" class="flex items-start gap-gutter-sm p-gutter-md rounded bg-light-error-container text-light-on-error-container border border-light-error">
+                <span class="material-symbols-outlined shrink-0 mt-0.5" aria-hidden="true">error</span>
+                <span class="font-body text-body-md" data-design-text-token="body-md">
+                  Please enter your exam centre and select a future exam date before submitting.
+                </span>
+              </div>
+
+              <!-- Success Alert -->
+              <div id="nr-success" hidden role="status" class="flex items-start justify-between gap-gutter-md p-gutter-md rounded bg-success-container text-on-success-container border border-success">
+                <div class="flex items-start gap-gutter-sm">
+                  <span class="material-symbols-outlined shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
+                  <span class="font-body text-body-md" data-design-text-token="body-md">
+                    Request submitted! Your Request ID is REQ-2026-0419. Qualified volunteers in Pune are being notified.
+                  </span>
+                </div>
+                <a href="../request-details-desktop/RequestDetailsDesktop.html" class="font-label text-label-md underline underline-offset-4 shrink-0">View Details</a>
+              </div>
+
+              <form onsubmit="handleNrSubmit(event)" novalidate class="grid grid-cols-12 gap-gutter-lg">
+                <!-- Exam Name -->
+                <label class="col-span-12 md:col-span-6 flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">
+                    Exam name <span class="text-light-error" aria-hidden="true">*</span>
+                  </span>
+                  <input type="text" required placeholder="e.g. Semester IV Final Examination" class="w-full min-h-[48px] px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest border-2 border-light-outline text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-2 focus:ring-light-primary focus:outline-none">
+                </label>
+
+                <!-- Subject -->
+                <label class="col-span-12 md:col-span-6 flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">
+                    Subject <span class="text-light-error" aria-hidden="true">*</span>
+                  </span>
+                  <input type="text" required placeholder="e.g. Business Statistics" class="w-full min-h-[48px] px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest border-2 border-light-outline text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-2 focus:ring-light-primary focus:outline-none">
+                </label>
+
+                <!-- Date -->
+                <label class="col-span-12 md:col-span-6 flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">
+                    Exam date <span class="text-light-error" aria-hidden="true">*</span>
+                  </span>
+                  <input id="nr-date" type="date" required class="w-full min-h-[48px] px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest border-2 border-light-outline text-light-on-surface font-body text-body-md tabular-nums focus:border-light-primary focus:ring-2 focus:ring-light-primary focus:outline-none">
+                </label>
+
+                <!-- Session -->
+                <label class="col-span-12 md:col-span-6 flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">
+                    Session <span class="text-light-error" aria-hidden="true">*</span>
+                  </span>
+                  <select class="w-full min-h-[48px] px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest border-2 border-light-outline text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-2 focus:ring-light-primary focus:outline-none">
+                    <option>Morning (09:30 AM – 12:30 PM)</option>
+                    <option>Afternoon (02:00 PM – 05:00 PM)</option>
+                    <option>Evening (05:30 PM – 08:00 PM)</option>
+                  </select>
+                </label>
+
+                <!-- City -->
+                <label class="col-span-12 md:col-span-6 flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">
+                    City <span class="text-light-error" aria-hidden="true">*</span>
+                  </span>
+                  <input type="text" required placeholder="e.g. Pune" class="w-full min-h-[48px] px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest border-2 border-light-outline text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-2 focus:ring-light-primary focus:outline-none">
+                </label>
+
+                <!-- Exam Centre -->
+                <label class="col-span-12 md:col-span-6 flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">
+                    Exam centre <span class="text-light-error" aria-hidden="true">*</span>
+                  </span>
+                  <input id="nr-centre" type="text" required placeholder="e.g. Fergusson College Hall B" class="w-full min-h-[48px] px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest border-2 border-light-outline text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-2 focus:ring-light-primary focus:outline-none">
+                </label>
+
+                <!-- Language -->
+                <label class="col-span-12 md:col-span-6 flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">
+                    Exam language <span class="text-light-error" aria-hidden="true">*</span>
+                  </span>
+                  <select class="w-full min-h-[48px] px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest border-2 border-light-outline text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-2 focus:ring-light-primary focus:outline-none">
+                    <option>English</option>
+                    <option>Hindi</option>
+                    <option>Marathi</option>
+                    <option>Tamil</option>
+                    <option>Bengali</option>
+                  </select>
+                </label>
+
+                <!-- Education Level -->
+                <label class="col-span-12 md:col-span-6 flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">
+                    Education level <span class="text-light-error" aria-hidden="true">*</span>
+                  </span>
+                  <select class="w-full min-h-[48px] px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest border-2 border-light-outline text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-2 focus:ring-light-primary focus:outline-none">
+                    <option>Undergraduate</option>
+                    <option>High School (10th / 12th)</option>
+                    <option>Postgraduate</option>
+                    <option>Competitive / Professional</option>
+                  </select>
+                </label>
+
+                <!-- Writing / Reading / Both -->
+                <fieldset class="col-span-12 flex flex-col gap-gutter-sm">
+                  <legend class="font-label text-label-lg text-light-on-surface mb-gutter-xs" data-design-text-token="label-lg">
+                    Assistance needed <span class="text-light-error" aria-hidden="true">*</span>
+                  </legend>
+                  <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+                    <label class="flex items-center gap-gutter-sm min-h-[52px] px-gutter-md py-gutter-sm rounded border-2 border-light-outline-variant bg-light-surface-container-lowest cursor-pointer hover:border-light-primary">
+                      <input type="radio" name="assistance_type" value="writing" class="w-5 h-5 text-light-primary focus:ring-2 focus:ring-light-primary">
+                      <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Writing only</span>
+                    </label>
+                    <label class="flex items-center gap-gutter-sm min-h-[52px] px-gutter-md py-gutter-sm rounded border-2 border-light-outline-variant bg-light-surface-container-lowest cursor-pointer hover:border-light-primary">
+                      <input type="radio" name="assistance_type" value="reading" class="w-5 h-5 text-light-primary focus:ring-2 focus:ring-light-primary">
+                      <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Reading only</span>
+                    </label>
+                    <label class="flex items-center gap-gutter-sm min-h-[52px] px-gutter-md py-gutter-sm rounded border-2 border-light-primary bg-light-surface-container-low cursor-pointer">
+                      <input type="radio" name="assistance_type" value="both" checked class="w-5 h-5 text-light-primary focus:ring-2 focus:ring-light-primary">
+                      <span class="font-label text-label-lg text-light-primary" data-design-text-token="label-lg">Both (Write &amp; Read)</span>
+                    </label>
+                  </div>
+                </fieldset>
+
+                <div class="col-span-12 flex flex-wrap items-center justify-end gap-gutter-md pt-gutter-md border-t border-light-outline-variant">
+                  <a href="../student-dashboard-desktop/StudentDashboardDesktop.html" class="inline-flex items-center justify-center min-h-[52px] px-gutter-lg py-gutter-sm rounded border-2 border-light-outline text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-low">
+                    <span data-design-text-token="label-lg">Cancel</span>
+                  </a>
+                  <button type="submit" class="inline-flex items-center justify-center gap-gutter-sm min-h-[52px] px-gutter-xl py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg shadow-sm hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
+                    <span class="material-symbols-outlined" aria-hidden="true">send</span>
+                    <span data-design-text-token="label-lg">Submit Request</span>
+                  </button>
+                </div>
+              </form>
+            </section>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="bg-light-surface-container-lowest border-t border-light-outline-variant py-gutter-lg">
+      <div class="max-w-7xl mx-auto px-page-margin flex flex-wrap items-center justify-between gap-gutter-md">
+        <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">SmartScribe</span>
+        <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Making Exam Assistance Simple and Accessible.</span>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    function setNrState(state) {
+      const err = document.getElementById('nr-error');
+      const ok = document.getElementById('nr-success');
+      const centre = document.getElementById('nr-centre');
+      ['default', 'error', 'success'].forEach(s => {
+        const b = document.getElementById('nr-btn-' + s);
+        b.className = s === state
+          ? 'px-gutter-md py-gutter-xs rounded bg-light-primary text-light-on-primary font-label text-label-md'
+          : 'px-gutter-md py-gutter-xs rounded text-light-on-surface hover:bg-light-surface-container font-label text-label-md';
+      });
+      err.setAttribute('hidden', '');
+      ok.setAttribute('hidden', '');
+      centre.classList.remove('border-light-error');
+      if (state === 'error') {
+        err.removeAttribute('hidden');
+        centre.classList.add('border-light-error');
+      } else if (state === 'success') {
+        ok.removeAttribute('hidden');
+      }
+    }
+    function handleNrSubmit(e) {
+      e.preventDefault();
+      const centre = document.getElementById('nr-centre').value.trim();
+      const dt = document.getElementById('nr-date').value;
+      if (!centre || !dt) setNrState('error');
+      else setNrState('success');
+    }
+  </script>
+
+
+</body></html>

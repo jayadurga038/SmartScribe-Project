@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Qualification Eligibility Rules — SmartScribe</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Andika:wght@400;700&family=Fragment+Mono&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link href="/css/styles.css" rel="stylesheet">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="ss-header">
+    <nav class="navbar navbar-expand-lg py-3">
+      <div class="container">
+        <a href="/admin/overview" class="d-flex align-items-center gap-2 text-decoration-none">
+          <div class="ss-brand-icon"><span class="material-symbols-outlined">edit_note</span></div>
+          <div>
+            <div class="ss-brand-title">SmartScribe</div>
+            <div class="ss-brand-sub">Admin Portal</div>
+          </div>
+        </a>
+        <div class="d-flex flex-wrap align-items-center gap-3">
+          <a href="/admin/overview" class="ss-nav-link">Overview</a>
+          <a href="/admin/verifications" class="ss-nav-link">Verifications</a>
+          <a href="/admin/users" class="ss-nav-link">Users</a>
+          <a href="/admin/requests" class="ss-nav-link">Requests</a>
+          <a href="/admin/eligibility-rules" class="ss-nav-link active" aria-current="page">Eligibility Rules</a>
+          <button type="button" data-logout-btn class="btn btn-ss-outline btn-sm py-1 px-3" style="min-height: 36px;">Sign Out</button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content" class="py-4 py-md-5">
+    <div class="container">
+      <div class="mb-4">
+        <h1 class="h2 fw-bold mb-1">Qualification Eligibility Rules</h1>
+        <p class="mb-0" style="color: var(--ss-text-muted);">Set the maximum volunteer qualification allowed for each student exam level.</p>
+      </div>
+
+      <div id="el-alert" class="d-none mb-4"></div>
+
+      <form id="el-form" class="row g-4 align-items-start">
+        <div class="col-12 col-lg-8">
+          <section class="ss-card overflow-hidden">
+            <div class="p-4 border-bottom">
+              <h2 class="h4 fw-bold mb-0">Exam Level Mapping</h2>
+            </div>
+            <div class="table-responsive">
+              <table class="table ss-table mb-0">
+                <thead>
+                  <tr>
+                    <th>Student Exam Level</th>
+                    <th>Maximum Volunteer Qualification</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="el-body"></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+
+        <div class="col-12 col-lg-4">
+          <section class="ss-card p-4 d-flex flex-column gap-3">
+            <h2 class="h4 fw-bold mb-0">Policy Controls</h2>
+
+            <label class="p-3 rounded border bg-light d-flex align-items-start gap-2" style="cursor: pointer;">
+              <input id="rule-proof" class="form-check-input mt-1" type="checkbox" checked>
+              <span>Require verified qualification proof before matching</span>
+            </label>
+
+            <label class="p-3 rounded border bg-light d-flex align-items-start gap-2" style="cursor: pointer;">
+              <input id="rule-lang" class="form-check-input mt-1" type="checkbox" checked>
+              <span>Require exact exam language match</span>
+            </label>
+
+            <label class="p-3 rounded border bg-light d-flex align-items-start gap-2" style="cursor: pointer;">
+              <input id="rule-stem" class="form-check-input mt-1" type="checkbox">
+              <span>Require STEM background for Mathematics &amp; Science exams</span>
+            </label>
+
+            <button type="submit" class="btn btn-ss-primary w-100">
+              <span class="material-symbols-outlined icon-sm">save</span>Save Eligibility Rules
+            </button>
+          </section>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <footer class="ss-footer">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
+      <span class="ss-label">SmartScribe</span>
+      <span class="small" style="color: var(--ss-text-muted);">Making Exam Assistance Simple and Accessible.</span>
+    </div>
+  </footer>
+
+  <script src="/js/common.js"></script>
+  <script>
+    const LEVELS = ['secondary', 'higher_secondary', 'undergraduate', 'postgraduate'];
+
+    async function loadRules() {
+      try {
+        const data = await apiFetch('/api/admin/eligibility-rules');
+        const rules = data.rules || [];
+        if (rules.length > 0) {
+          document.getElementById('rule-proof').checked = Boolean(rules[0].require_verified_proof);
+          document.getElementById('rule-lang').checked = Boolean(rules[0].require_exact_language);
+          document.getElementById('rule-stem').checked = Boolean(rules[0].require_stem_for_science);
+        }
+        document.getElementById('el-body').innerHTML = rules.map((r) => `
+          <tr>
+            <td>${escapeHtml(LEVEL_LABELS[r.student_level] || r.student_level)}</td>
+            <td>
+              <select class="form-select ss-select el-max-select" data-level="${escapeHtml(r.student_level)}" aria-label="Maximum Volunteer Qualification for ${escapeHtml(r.student_level)}">
+                <option value="higher_secondary" ${r.max_volunteer_qualification === 'higher_secondary' ? 'selected' : ''}>Higher Secondary (HSC / Class 12)</option>
+                <option value="graduate" ${r.max_volunteer_qualification === 'graduate' ? 'selected' : ''}>Graduate (B.A. / B.Sc. / B.Com)</option>
+                <option value="postgraduate" ${r.max_volunteer_qualification === 'postgraduate' ? 'selected' : ''}>Postgraduate (M.A. / M.Sc.)</option>
+              </select>
+            </td>
+            <td><span class="ss-badge ss-badge-success"><span class="material-symbols-outlined icon-sm">check_circle</span>Enforced</span></td>
+          </tr>`).join('');
+      } catch (err) {
+        showBanner('el-alert', err.message, 'error');
+      }
+    }
+
+    document.getElementById('el-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const rules = Array.from(document.querySelectorAll('.el-max-select')).map((sel) => ({
+        student_level: sel.dataset.level,
+        max_volunteer_qualification: sel.value
+      }));
+      try {
+        const res = await apiFetch('/api/admin/eligibility-rules', {
+          method: 'POST',
+          body: {
+            rules,
+            require_verified_proof: document.getElementById('rule-proof').checked,
+            require_exact_language: document.getElementById('rule-lang').checked,
+            require_stem_for_science: document.getElementById('rule-stem').checked
+          }
+        });
+        showBanner('el-alert', res.message, 'success');
+      } catch (err) {
+        showBanner('el-alert', err.message, 'error');
+      }
+    });
+
+    loadCurrentUser();
+    loadRules();
+  </script>
+</body>
+</html>

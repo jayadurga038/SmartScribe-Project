@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Volunteer Dashboard — SmartScribe</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Andika:wght@400;700&family=Fragment+Mono&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link href="/css/styles.css" rel="stylesheet">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="ss-header">
+    <nav class="navbar navbar-expand-md py-3">
+      <div class="container">
+        <a href="/volunteer/dashboard" class="d-flex align-items-center gap-2 text-decoration-none">
+          <div class="ss-brand-icon"><span class="material-symbols-outlined" aria-hidden="true">edit_note</span></div>
+          <div>
+            <div class="ss-brand-title">SmartScribe</div>
+            <div class="ss-brand-sub">Volunteer Portal</div>
+          </div>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#volNav" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end mt-3 mt-md-0" id="volNav">
+          <div class="d-flex flex-column flex-md-row align-items-md-center gap-3">
+            <a href="/volunteer/dashboard" class="ss-nav-link active" aria-current="page">Dashboard</a>
+            <a href="/volunteer/profile" class="ss-nav-link">Profile</a>
+            <a href="/volunteer/availability" class="ss-nav-link">Availability</a>
+            <span class="border-start ps-md-3 d-flex align-items-center gap-2">
+              <span id="nav-user-name" class="small fw-bold" style="color: var(--ss-text-muted);">Volunteer</span>
+              <button type="button" data-logout-btn class="btn btn-ss-outline btn-sm py-1 px-3" style="min-height: 36px;">Sign Out</button>
+            </span>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content" class="py-4 py-md-5">
+    <div class="container">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+        <div>
+          <h1 class="h2 fw-bold mb-1">Volunteer Dashboard</h1>
+          <p id="vol-sub" class="mb-0" style="color: var(--ss-text-muted);">Review new exam assistance offers and manage your upcoming assignments.</p>
+        </div>
+        <div id="vol-ver-badge"></div>
+      </div>
+
+      <!-- Summary Metrics -->
+      <div class="row g-3 mb-4">
+        <div class="col-12 col-md-4">
+          <div class="ss-card p-4 d-flex justify-content-between align-items-center">
+            <div>
+              <div class="small fw-bold" style="color: var(--ss-text-muted);">New Offers</div>
+              <div id="vol-metric-offers" class="display-6 fw-bold ss-mono" style="color: var(--ss-secondary);">0</div>
+            </div>
+            <div class="ss-metric-icon" style="background: var(--ss-secondary-container); color: var(--ss-on-secondary-container);">
+              <span class="material-symbols-outlined" aria-hidden="true">notifications_active</span>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-4">
+          <div class="ss-card p-4 d-flex justify-content-between align-items-center">
+            <div>
+              <div class="small fw-bold" style="color: var(--ss-text-muted);">Upcoming Assignments</div>
+              <div id="vol-metric-upcoming" class="display-6 fw-bold ss-mono" style="color: var(--ss-primary);">0</div>
+            </div>
+            <div class="ss-metric-icon" style="background: var(--ss-surface-mid); color: var(--ss-primary);">
+              <span class="material-symbols-outlined" aria-hidden="true">event_available</span>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-4">
+          <div class="ss-card p-4 d-flex justify-content-between align-items-center">
+            <div>
+              <div class="small fw-bold" style="color: var(--ss-text-muted);">Completed Exams</div>
+              <div id="vol-metric-completed" class="display-6 fw-bold ss-mono" style="color: var(--ss-success);">0</div>
+            </div>
+            <div class="ss-metric-icon" style="background: var(--ss-success-container); color: var(--ss-on-success-container);">
+              <span class="material-symbols-outlined" aria-hidden="true">task_alt</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="vol-alert" class="d-none mb-4"></div>
+
+      <!-- New Offers -->
+      <section class="mb-5">
+        <h2 class="h4 fw-bold mb-3">New Exam Offers</h2>
+        <div id="offers-grid" class="row g-4"></div>
+        <div id="offers-empty" class="ss-card p-5 text-center d-none">
+          <span class="material-symbols-outlined icon-xl mb-2" style="color: var(--ss-secondary);" aria-hidden="true">mark_email_read</span>
+          <h3 class="h5 fw-bold">No pending exam offers</h3>
+          <p class="mb-0" style="color: var(--ss-text-muted);">You are all caught up. Update your availability calendar to receive new requests.</p>
+        </div>
+      </section>
+
+      <!-- Upcoming Assignments -->
+      <section class="ss-card overflow-hidden">
+        <div class="p-4 border-bottom">
+          <h2 class="h4 fw-bold mb-0">Upcoming Assignments</h2>
+        </div>
+        <div class="table-responsive">
+          <table class="table ss-table mb-0">
+            <thead>
+              <tr>
+                <th>Request ID</th>
+                <th>Exam &amp; Student</th>
+                <th>Date &amp; Session</th>
+                <th>Centre</th>
+                <th>Role</th>
+                <th>Contact</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="upcoming-body">
+              <tr><td colspan="7" class="text-center text-muted py-4">No upcoming assignments yet.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="ss-footer">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
+      <span class="ss-label">SmartScribe</span>
+      <span class="small" style="color: var(--ss-text-muted);">Making Exam Assistance Simple and Accessible.</span>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="/js/common.js"></script>
+  <script>
+    async function loadDashboard() {
+      try {
+        const data = await apiFetch('/api/volunteer/dashboard');
+        document.getElementById('vol-sub').textContent = `Review new exam assistance offers and manage your upcoming assignments in ${data.profile.city}.`;
+        document.getElementById('vol-metric-offers').textContent = data.summary.offers;
+        document.getElementById('vol-metric-upcoming').textContent = data.summary.upcoming;
+        document.getElementById('vol-metric-completed').textContent = data.summary.completed;
+
+        const badgeEl = document.getElementById('vol-ver-badge');
+        if (data.profile.verification_status === 'verified') {
+          badgeEl.innerHTML = `<span class="ss-badge ss-badge-success"><span class="material-symbols-outlined icon-sm" aria-hidden="true">verified_user</span>Verified Volunteer</span>`;
+        } else if (data.profile.verification_status === 'rejected') {
+          badgeEl.innerHTML = `<span class="ss-badge ss-badge-error"><span class="material-symbols-outlined icon-sm" aria-hidden="true">error</span>Rejected</span>`;
+          showBanner('vol-alert', `Your certificate verification was rejected${data.profile.rejection_reason ? ': ' + data.profile.rejection_reason : ''}. Please upload a valid certificate in your Profile.`, 'error');
+        } else {
+          badgeEl.innerHTML = `<span class="ss-badge ss-badge-warning"><span class="material-symbols-outlined icon-sm" aria-hidden="true">pending</span>Pending Verification</span>`;
+        }
+
+        // Offers
+        const grid = document.getElementById('offers-grid');
+        const empty = document.getElementById('offers-empty');
+        if (data.offers.length === 0) {
+          grid.innerHTML = '';
+          empty.classList.remove('d-none');
+        } else {
+          empty.classList.add('d-none');
+          grid.innerHTML = data.offers.map((o) => `
+            <div class="col-12 col-md-6">
+              <article class="ss-card p-4 h-100 d-flex flex-column justify-content-between gap-3">
+                <div>
+                  <div class="d-flex justify-content-between align-items-center gap-2 mb-2 flex-wrap">
+                    <span class="ss-mono small" style="color: var(--ss-text-muted);">${escapeHtml(o.request_code)}</span>
+                    <span class="ss-badge ss-badge-info">${o.assignment_role === 'primary' ? 'Primary Offer' : 'Backup #' + o.rank_order} · ${escapeHtml(ASSISTANCE_LABELS[o.assistance_type] || o.assistance_type)}</span>
+                  </div>
+                  <h3 class="h5 fw-bold mb-1">${escapeHtml(o.exam_name)} — ${escapeHtml(o.subject)}</h3>
+                  <div class="small" style="color: var(--ss-text-muted);">${formatDateDisplay(o.exam_date)} · ${escapeHtml(SESSION_LABELS[o.session_slot] || o.session_slot)}</div>
+                  <div class="small" style="color: var(--ss-text-muted);">${escapeHtml(o.exam_centre)}, ${escapeHtml(o.city)} · ${escapeHtml(o.exam_language)}</div>
+                </div>
+                <div class="pt-3 border-top d-flex gap-2">
+                  <button type="button" class="btn btn-ss-secondary flex-fill" onclick="acceptOffer(${o.assignment_id})">
+                    <span class="material-symbols-outlined icon-sm" aria-hidden="true">check_circle</span>Accept
+                  </button>
+                  <button type="button" class="btn btn-ss-neutral flex-fill" onclick="rejectOffer(${o.assignment_id})">
+                    <span class="material-symbols-outlined icon-sm" aria-hidden="true">close</span>Reject
+                  </button>
+                </div>
+              </article>
+            </div>`).join('');
+        }
+
+        // Upcoming table
+        const tbody = document.getElementById('upcoming-body');
+        if (data.upcoming.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="7" class="text-center text-muted py-4">No upcoming assignments yet.</td></tr>`;
+        } else {
+          tbody.innerHTML = data.upcoming.map((u) => {
+            const contact = u.student_phone
+              ? `<div class="small">${escapeHtml(u.student_phone)}<br>${escapeHtml(u.student_email)}</div>`
+              : `<span class="small text-muted">Hidden (Standby)</span>`;
+            const roleBadge = u.assignment_role === 'primary'
+              ? `<span class="ss-badge ss-badge-success">Primary Scribe</span>`
+              : `<span class="ss-badge ss-badge-info">Backup Standby</span>`;
+            return `
+              <tr>
+                <td class="ss-mono small">${escapeHtml(u.request_code)}</td>
+                <td>${escapeHtml(u.subject)} · ${escapeHtml(u.student_name)}</td>
+                <td class="small">${formatDateDisplay(u.exam_date)} · ${escapeHtml(SESSION_SHORT[u.session_slot] || u.session_slot)}</td>
+                <td class="small">${escapeHtml(u.exam_centre)}</td>
+                <td>${roleBadge}</td>
+                <td>${contact}</td>
+                <td>
+                  <button type="button" class="btn btn-ss-danger-outline btn-sm py-1 px-2" style="min-height: 36px;" onclick="withdrawAssignment(${u.assignment_id})">Withdraw</button>
+                </td>
+              </tr>`;
+          }).join('');
+        }
+      } catch (err) {
+        showBanner('vol-alert', err.message, 'error');
+      }
+    }
+
+    async function acceptOffer(id) {
+      try {
+        const res = await apiFetch(`/api/volunteer/assignments/${id}/accept`, { method: 'POST' });
+        showBanner('vol-alert', res.message, 'success');
+        loadDashboard();
+      } catch (err) {
+        showBanner('vol-alert', err.message, 'error');
+      }
+    }
+
+    async function rejectOffer(id) {
+      const reason = prompt('Optional reason for rejecting this offer:', 'Schedule conflict');
+      if (reason === null) return;
+      try {
+        const res = await apiFetch(`/api/volunteer/assignments/${id}/reject`, { method: 'POST', body: { reason } });
+        showBanner('vol-alert', res.message, 'warning');
+        loadDashboard();
+      } catch (err) {
+        showBanner('vol-alert', err.message, 'error');
+      }
+    }
+
+    async function withdrawAssignment(id) {
+      const reason = prompt('Please enter your reason for withdrawing:', 'Personal emergency');
+      if (reason === null) return;
+      try {
+        const res = await apiFetch(`/api/volunteer/assignments/${id}/withdraw`, { method: 'POST', body: { reason } });
+        showBanner('vol-alert', res.message, 'warning');
+        loadDashboard();
+      } catch (err) {
+        showBanner('vol-alert', err.message, 'error');
+      }
+    }
+
+    loadCurrentUser();
+    loadDashboard();
+    // Auto-refresh so Admin verification approvals/rejections reflect automatically
+    setInterval(() => {
+      if (!document.hidden) loadDashboard();
+    }, 15000);
+  </script>
+</body>
+</html>

@@ -1,0 +1,392 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Volunteer Verification — SmartScribe</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#146C2E',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#0F5323',
+        'warning': '#9A4D00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#002655',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#133C75',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#00696D',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D2F4F6',
+        'light-on-secondary-container': '#003739',
+        'light-tertiary': '#431D00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#642E00',
+        'light-on-tertiary-container': '#FFE8D6',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F5F7FA',
+        'light-on-background': '#1A1B20',
+        'light-surface': '#F5F7FA',
+        'light-surface-dim': '#DAD9DF',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F0F2F6',
+        'light-surface-container': '#E8EBF1',
+        'light-surface-container-high': '#E0E4EC',
+        'light-surface-container-highest': '#D8DCE6',
+        'light-on-surface': '#1A1B20',
+        'light-surface-variant': '#E0E2ED',
+        'light-on-surface-variant': '#434750',
+        'light-outline': '#5B5E68',
+        'light-outline-variant': '#C3C6D1',
+        'light-inverse-surface': '#2F3035',
+        'light-inverse-on-surface': '#F1F0F6',
+        'light-inverse-primary': '#ABC7FF',
+        'dark-primary': '#ABC7FF',
+        'dark-on-primary': '#002F66',
+        'dark-primary-container': '#133C75',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#81D4D8',
+        'dark-on-secondary': '#003739',
+        'dark-secondary-container': '#006F73',
+        'dark-on-secondary-container': '#9BEEF2',
+        'dark-tertiary': '#FFB688',
+        'dark-on-tertiary': '#512400',
+        'dark-tertiary-container': '#642E00',
+        'dark-on-tertiary-container': '#FFE8D6',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#121317',
+        'dark-on-background': '#E2E2E7',
+        'dark-surface': '#121317',
+        'dark-surface-dim': '#121317',
+        'dark-surface-bright': '#38393D',
+        'dark-surface-container-lowest': '#0D0E12',
+        'dark-surface-container-low': '#1A1B20',
+        'dark-surface-container': '#1E2024',
+        'dark-surface-container-high': '#282A2E',
+        'dark-surface-container-highest': '#333539',
+        'dark-on-surface': '#E2E2E7',
+        'dark-surface-variant': '#434750',
+        'dark-on-surface-variant': '#C3C6D1',
+        'dark-outline': '#8D909B',
+        'dark-outline-variant': '#434750',
+        'dark-inverse-surface': '#E2E2E7',
+        'dark-inverse-on-surface': '#2F3035',
+        'dark-inverse-primary': '#3B5E99',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Atkinson Hyperlegible"', 'sans-serif'],
+        'headline': ['"Atkinson Hyperlegible"', 'sans-serif'],
+        'title': ['"Atkinson Hyperlegible"', 'sans-serif'],
+        'body': ['"Andika"', 'sans-serif'],
+        'label': ['"Atkinson Hyperlegible"', 'sans-serif'],
+        'mono': ['"Fragment Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fragment+Mono&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body text-body-md antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Shared Admin Header -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-page-margin py-gutter-md flex items-center justify-between gap-gutter-lg">
+        <a href="../home-desktop/HomeDesktop.html" class="flex items-center gap-gutter-sm rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <div class="w-11 h-11 rounded bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined" aria-hidden="true">edit_note</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-lg text-light-primary" data-design-text-token="title-lg">SmartScribe</span>
+            <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Admin Portal</span>
+          </div>
+        </a>
+
+        <nav aria-label="Admin navigation" class="hidden md:flex items-center gap-gutter-md">
+          <a href="../admin-overview-desktop/AdminOverviewDesktop.html" class="px-gutter-sm py-gutter-xs rounded font-label text-label-lg text-light-on-surface hover:text-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span data-design-text-token="label-lg">Overview</span>
+          </a>
+          <a href="../admin-verification-desktop/AdminVerificationDesktop.html" aria-current="page" class="px-gutter-sm py-gutter-xs rounded font-label text-label-lg text-light-primary underline decoration-2 underline-offset-8 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span data-design-text-token="label-lg">Verifications</span>
+          </a>
+          <a href="../admin-users-desktop/AdminUsersDesktop.html" class="px-gutter-sm py-gutter-xs rounded font-label text-label-lg text-light-on-surface hover:text-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span data-design-text-token="label-lg">Users</span>
+          </a>
+          <a href="../admin-requests-desktop/AdminRequestsDesktop.html" class="px-gutter-sm py-gutter-xs rounded font-label text-label-lg text-light-on-surface hover:text-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span data-design-text-token="label-lg">Requests</span>
+          </a>
+          <a href="../admin-eligibility-desktop/AdminEligibilityDesktop.html" class="px-gutter-sm py-gutter-xs rounded font-label text-label-lg text-light-on-surface hover:text-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span data-design-text-token="label-lg">Eligibility Rules</span>
+          </a>
+          <div class="flex items-center gap-gutter-sm pl-gutter-md border-l border-light-outline-variant">
+            <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Admin Desk</span>
+            <a href="../home-desktop/HomeDesktop.html" class="px-gutter-md py-gutter-xs rounded border border-light-outline text-light-on-surface font-label text-label-md hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+              <span data-design-text-token="label-md">Sign Out</span>
+            </a>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1 py-section">
+      <div class="max-w-7xl mx-auto px-page-margin flex flex-col gap-gutter-xl">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h1 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">
+              Volunteer Verification
+            </h1>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+              Inspect qualification certificates and approve or reject volunteer applications.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-gutter-xs p-gutter-xs rounded bg-light-surface-container-low border border-light-outline-variant" role="group" aria-label="Verification queue filter">
+            <button type="button" id="ver-tab-pending" onclick="setVerTab(&#39;pending&#39;)" class="min-h-[40px] px-gutter-md py-gutter-xs rounded bg-light-primary text-light-on-primary font-label text-label-md">Pending (2)</button>
+            <button type="button" id="ver-tab-empty" onclick="setVerTab(&#39;empty&#39;)" class="min-h-[40px] px-gutter-md py-gutter-xs rounded text-light-on-surface hover:bg-light-surface-container font-label text-label-md">Empty State</button>
+          </div>
+        </div>
+
+        <!-- Feedback Banners -->
+        <div id="ver-success-banner" hidden role="status" class="flex items-start gap-gutter-sm p-gutter-md rounded bg-success-container text-on-success-container border border-success">
+          <span class="material-symbols-outlined shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
+          <span id="ver-success-text" class="font-body text-body-md" data-design-text-token="body-md"></span>
+        </div>
+        <div id="ver-error-banner" hidden role="alert" class="flex items-start gap-gutter-sm p-gutter-md rounded bg-light-error-container text-light-on-error-container border border-light-error">
+          <span class="material-symbols-outlined shrink-0 mt-0.5" aria-hidden="true">error</span>
+          <span id="ver-error-text" class="font-body text-body-md" data-design-text-token="body-md"></span>
+        </div>
+
+        <!-- Pending Verification Cards -->
+        <section id="ver-cards-grid" class="grid grid-cols-12 gap-gutter-lg items-stretch">
+          <!-- Applicant 1 -->
+          <article id="ver-card-1" class="col-span-12 lg:col-span-6 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-md">
+              <header class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="font-mono text-mono-md text-light-on-surface-variant tabular-nums" data-design-text-token="mono-md">VOL-2026-0194</span>
+                  <h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Siddharth Joshi</h2>
+                </div>
+                <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container border border-warning font-label text-label-md">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">pending</span>
+                  <span>Pending Review</span>
+                </span>
+              </header>
+
+              <dl class="grid grid-cols-12 gap-gutter-sm text-body-md">
+                <div class="col-span-12 sm:col-span-6">
+                  <dt class="font-label text-label-md text-light-on-surface-variant">Qualification</dt>
+                  <dd class="font-body text-body-md text-light-on-surface">Postgraduate (M.Sc. Physics)</dd>
+                </div>
+                <div class="col-span-12 sm:col-span-6">
+                  <dt class="font-label text-label-md text-light-on-surface-variant">City</dt>
+                  <dd class="font-body text-body-md text-light-on-surface">Pune</dd>
+                </div>
+                <div class="col-span-12">
+                  <dt class="font-label text-label-md text-light-on-surface-variant">Languages</dt>
+                  <dd class="font-body text-body-md text-light-on-surface">English, Marathi, Hindi</dd>
+                </div>
+              </dl>
+
+              <div class="p-gutter-md rounded bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm min-w-0">
+                  <span class="material-symbols-outlined text-light-primary shrink-0" aria-hidden="true">description</span>
+                  <span class="font-body text-body-md text-light-on-surface truncate" data-design-text-token="body-md">MSc_Degree_Siddharth.pdf</span>
+                </div>
+                <button type="button" class="inline-flex items-center gap-gutter-xs min-h-[44px] px-gutter-md rounded border border-light-primary text-light-primary font-label text-label-md shrink-0 hover:bg-light-surface-container-lowest">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
+                  <span>Inspect Proof</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-gutter-md pt-gutter-sm border-t border-light-outline-variant">
+              <button type="button" onclick="handleVerify(&#39;ver-card-1&#39;, &#39;Siddharth Joshi&#39;, &#39;approved&#39;)" class="flex-1 inline-flex items-center justify-center gap-gutter-xs min-h-[48px] px-gutter-md rounded bg-light-secondary text-light-on-secondary font-label text-label-lg hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span>
+                <span>Approve</span>
+              </button>
+              <button type="button" onclick="handleVerify(&#39;ver-card-1&#39;, &#39;Siddharth Joshi&#39;, &#39;rejected&#39;)" class="flex-1 inline-flex items-center justify-center gap-gutter-xs min-h-[48px] px-gutter-md rounded border-2 border-light-error text-light-error font-label text-label-lg hover:bg-light-error-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-error">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">cancel</span>
+                <span>Reject</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Applicant 2 -->
+          <article id="ver-card-2" class="col-span-12 lg:col-span-6 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-md">
+              <header class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="font-mono text-mono-md text-light-on-surface-variant tabular-nums" data-design-text-token="mono-md">VOL-2026-0197</span>
+                  <h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Kavita Sundaram</h2>
+                </div>
+                <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container border border-warning font-label text-label-md">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">pending</span>
+                  <span>Pending Review</span>
+                </span>
+              </header>
+
+              <dl class="grid grid-cols-12 gap-gutter-sm text-body-md">
+                <div class="col-span-12 sm:col-span-6">
+                  <dt class="font-label text-label-md text-light-on-surface-variant">Qualification</dt>
+                  <dd class="font-body text-body-md text-light-on-surface">Graduate (B.Com)</dd>
+                </div>
+                <div class="col-span-12 sm:col-span-6">
+                  <dt class="font-label text-label-md text-light-on-surface-variant">City</dt>
+                  <dd class="font-body text-body-md text-light-on-surface">Chennai</dd>
+                </div>
+                <div class="col-span-12">
+                  <dt class="font-label text-label-md text-light-on-surface-variant">Languages</dt>
+                  <dd class="font-body text-body-md text-light-on-surface">English, Tamil</dd>
+                </div>
+              </dl>
+
+              <div class="p-gutter-md rounded bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm min-w-0">
+                  <span class="material-symbols-outlined text-light-primary shrink-0" aria-hidden="true">description</span>
+                  <span class="font-body text-body-md text-light-on-surface truncate" data-design-text-token="body-md">BCom_Marksheet_Kavita.pdf</span>
+                </div>
+                <button type="button" class="inline-flex items-center gap-gutter-xs min-h-[44px] px-gutter-md rounded border border-light-primary text-light-primary font-label text-label-md shrink-0 hover:bg-light-surface-container-lowest">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
+                  <span>Inspect Proof</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-gutter-md pt-gutter-sm border-t border-light-outline-variant">
+              <button type="button" onclick="handleVerify(&#39;ver-card-2&#39;, &#39;Kavita Sundaram&#39;, &#39;approved&#39;)" class="flex-1 inline-flex items-center justify-center gap-gutter-xs min-h-[48px] px-gutter-md rounded bg-light-secondary text-light-on-secondary font-label text-label-lg hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span>
+                <span>Approve</span>
+              </button>
+              <button type="button" onclick="handleVerify(&#39;ver-card-2&#39;, &#39;Kavita Sundaram&#39;, &#39;rejected&#39;)" class="flex-1 inline-flex items-center justify-center gap-gutter-xs min-h-[48px] px-gutter-md rounded border-2 border-light-error text-light-error font-label text-label-lg hover:bg-light-error-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-error">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">cancel</span>
+                <span>Reject</span>
+              </button>
+            </div>
+          </article>
+        </section>
+
+        <!-- Empty State -->
+        <section id="ver-empty-state" hidden class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-xl flex flex-col items-center text-center gap-gutter-md">
+          <div class="w-14 h-14 rounded-full bg-light-surface-container text-light-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[32px]" aria-hidden="true">fact_check</span>
+          </div>
+          <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">No pending verifications</h2>
+          <p class="font-body text-body-md text-light-on-surface-variant max-w-md" data-design-text-token="body-md">
+            All submitted volunteer qualification proofs have been reviewed. New applications will appear here automatically.
+          </p>
+        </section>
+      </div>
+    </main>
+
+    <footer class="bg-light-surface-container-lowest border-t border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-page-margin py-gutter-lg flex flex-wrap items-center justify-between gap-gutter-md">
+        <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">SmartScribe</span>
+        <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Making Exam Assistance Simple and Accessible.</span>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    function setVerTab(tab) {
+      const grid = document.getElementById('ver-cards-grid');
+      const empty = document.getElementById('ver-empty-state');
+      const btnP = document.getElementById('ver-tab-pending');
+      const btnE = document.getElementById('ver-tab-empty');
+      if (tab === 'empty') {
+        grid.setAttribute('hidden', '');
+        empty.removeAttribute('hidden');
+        btnE.className = 'min-h-[40px] px-gutter-md py-gutter-xs rounded bg-light-primary text-light-on-primary font-label text-label-md';
+        btnP.className = 'min-h-[40px] px-gutter-md py-gutter-xs rounded text-light-on-surface hover:bg-light-surface-container font-label text-label-md';
+      } else {
+        grid.removeAttribute('hidden');
+        empty.setAttribute('hidden', '');
+        btnP.className = 'min-h-[40px] px-gutter-md py-gutter-xs rounded bg-light-primary text-light-on-primary font-label text-label-md';
+        btnE.className = 'min-h-[40px] px-gutter-md py-gutter-xs rounded text-light-on-surface hover:bg-light-surface-container font-label text-label-md';
+      }
+    }
+
+    function handleVerify(cardId, name, action) {
+      const card = document.getElementById(cardId);
+      const ok = document.getElementById('ver-success-banner');
+      const err = document.getElementById('ver-error-banner');
+      card.setAttribute('hidden', '');
+      if (action === 'approved') {
+        err.setAttribute('hidden', '');
+        document.getElementById('ver-success-text').textContent = name + ' has been verified and is now eligible for exam assignments.';
+        ok.removeAttribute('hidden');
+      } else {
+        ok.setAttribute('hidden', '');
+        document.getElementById('ver-error-text').textContent = name + ' was marked as rejected. A resubmission notice has been queued.';
+        err.removeAttribute('hidden');
+      }
+    }
+  </script>
+
+
+</body></html>

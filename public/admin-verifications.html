@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Volunteer Verification — SmartScribe</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Andika:wght@400;700&family=Fragment+Mono&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link href="/css/styles.css" rel="stylesheet">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="ss-header">
+    <nav class="navbar navbar-expand-lg py-3">
+      <div class="container">
+        <a href="/admin/overview" class="d-flex align-items-center gap-2 text-decoration-none">
+          <div class="ss-brand-icon"><span class="material-symbols-outlined">edit_note</span></div>
+          <div>
+            <div class="ss-brand-title">SmartScribe</div>
+            <div class="ss-brand-sub">Admin Portal</div>
+          </div>
+        </a>
+        <div class="d-flex flex-wrap align-items-center gap-3">
+          <a href="/admin/overview" class="ss-nav-link">Overview</a>
+          <a href="/admin/verifications" class="ss-nav-link active" aria-current="page">Verifications</a>
+          <a href="/admin/users" class="ss-nav-link">Users</a>
+          <a href="/admin/requests" class="ss-nav-link">Requests</a>
+          <a href="/admin/eligibility-rules" class="ss-nav-link">Eligibility Rules</a>
+          <button type="button" data-logout-btn class="btn btn-ss-outline btn-sm py-1 px-3" style="min-height: 36px;">Sign Out</button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content" class="py-4 py-md-5">
+    <div class="container">
+      <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+        <div>
+          <h1 class="h2 fw-bold mb-1">Volunteer Verification</h1>
+          <p class="mb-0" style="color: var(--ss-text-muted);">Review all volunteer registration details, view qualification certificates, and approve or reject applications.</p>
+        </div>
+        <div class="ss-tabs" role="tablist" aria-label="Filter volunteers by verification status">
+          <button type="button" class="ss-tab-btn active" data-vstatus="all">All (<span id="vc-all">0</span>)</button>
+          <button type="button" class="ss-tab-btn" data-vstatus="pending">Pending (<span id="vc-pending">0</span>)</button>
+          <button type="button" class="ss-tab-btn" data-vstatus="verified">Verified (<span id="vc-verified">0</span>)</button>
+          <button type="button" class="ss-tab-btn" data-vstatus="rejected">Rejected (<span id="vc-rejected">0</span>)</button>
+        </div>
+      </div>
+
+      <div id="ver-alert" class="d-none mb-4"></div>
+      <div id="ver-grid" class="row g-4"></div>
+      <div id="ver-empty" class="ss-card p-5 text-center d-none">
+        <span class="material-symbols-outlined icon-xl mb-2" style="color: var(--ss-success);">verified</span>
+        <h2 class="h4 fw-bold">No volunteers in this category</h2>
+        <p class="mb-0" style="color: var(--ss-text-muted);">Switch filter tabs to view other volunteer records.</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- Reject Reason Modal -->
+  <div class="modal fade" id="rejectModal" tabindex="-1" aria-labelledby="rejectModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <form id="reject-form">
+          <div class="modal-header">
+            <h2 class="modal-title h5 fw-bold" id="rejectModalLabel">Reject Volunteer Certificate</h2>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <p class="small mb-2" style="color: var(--ss-text-muted);">Provide a clear reason for rejecting <strong id="reject-vol-name">this volunteer</strong>. This reason will be displayed on their dashboard.</p>
+            <input type="hidden" id="reject-vol-id">
+            <label for="reject-reason-input" class="form-label ss-label">Rejection reason <span class="text-danger">*</span></label>
+            <textarea id="reject-reason-input" class="form-control ss-textarea" rows="3" required placeholder="e.g. Uploaded certificate is unreadable or does not match qualification level."></textarea>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-ss-neutral" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn btn-ss-danger-outline">
+              <span class="material-symbols-outlined icon-sm">cancel</span>Confirm Reject
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <footer class="ss-footer">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
+      <span class="ss-label">SmartScribe</span>
+      <span class="small" style="color: var(--ss-text-muted);">Making Exam Assistance Simple and Accessible.</span>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="/js/common.js"></script>
+  <script>
+    let currentFilter = 'all';
+    const rejectModal = new bootstrap.Modal(document.getElementById('rejectModal'));
+
+    function statusBadge(status) {
+      if (status === 'verified') return '<span class="ss-badge ss-badge-success"><span class="material-symbols-outlined icon-sm">verified_user</span>Verified</span>';
+      if (status === 'rejected') return '<span class="ss-badge ss-badge-error"><span class="material-symbols-outlined icon-sm">cancel</span>Rejected</span>';
+      return '<span class="ss-badge ss-badge-warning"><span class="material-symbols-outlined icon-sm">pending</span>Pending</span>';
+    }
+
+    async function loadVerifications() {
+      try {
+        const data = await apiFetch(`/api/admin/verifications?status=${encodeURIComponent(currentFilter)}`);
+        if (data.counts) {
+          document.getElementById('vc-all').textContent = data.counts.all;
+          document.getElementById('vc-pending').textContent = data.counts.pending;
+          document.getElementById('vc-verified').textContent = data.counts.verified;
+          document.getElementById('vc-rejected').textContent = data.counts.rejected;
+        }
+        const list = data.volunteers || data.pending || [];
+        const grid = document.getElementById('ver-grid');
+        const empty = document.getElementById('ver-empty');
+        if (list.length === 0) {
+          grid.innerHTML = '';
+          empty.classList.remove('d-none');
+          return;
+        }
+        empty.classList.add('d-none');
+        grid.innerHTML = list.map((v) => {
+          const kb = v.proof_size_bytes ? ` (${(v.proof_size_bytes / 1024).toFixed(0)} KB)` : '';
+          const rejBox = v.verification_status === 'rejected' && v.rejection_reason
+            ? `<div class="ss-alert ss-alert-error small py-2 mt-3 mb-0"><span class="material-symbols-outlined icon-sm">error</span><div><strong>Rejection Reason:</strong> ${escapeHtml(v.rejection_reason)}</div></div>`
+            : '';
+          const safeName = escapeHtml(v.full_name).replace(/'/g, '&#39;');
+          return `
+            <div class="col-12 col-lg-6">
+              <article class="ss-card p-4 h-100 d-flex flex-column justify-content-between gap-3">
+                <div>
+                  <div class="d-flex justify-content-between align-items-center gap-2 mb-2 flex-wrap">
+                    <span class="ss-mono small" style="color: var(--ss-text-muted);">${escapeHtml(v.public_id)}</span>
+                    ${statusBadge(v.verification_status)}
+                  </div>
+                  <h2 class="h4 fw-bold mb-1">${escapeHtml(v.full_name)}</h2>
+                  <div class="small mb-3" style="color: var(--ss-text-muted);">
+                    ${escapeHtml(v.email)} · ${escapeHtml(v.phone || '—')}
+                  </div>
+                  <div class="row g-2 mb-3 small">
+                    <div class="col-6">
+                      <div class="fw-bold text-muted">Qualification</div>
+                      <div>${escapeHtml(v.qualification_label || QUAL_LABELS[v.qualification_level] || v.qualification_level)}${v.is_stem ? ' · STEM' : ''}</div>
+                    </div>
+                    <div class="col-6">
+                      <div class="fw-bold text-muted">City</div>
+                      <div>${escapeHtml(v.city)}</div>
+                    </div>
+                    <div class="col-6">
+                      <div class="fw-bold text-muted">Languages</div>
+                      <div>${escapeHtml(v.languages.join(', '))}</div>
+                    </div>
+                    <div class="col-6">
+                      <div class="fw-bold text-muted">Assistance Types</div>
+                      <div>${escapeHtml(v.assistance_types.map((t) => ASSISTANCE_LABELS[t] || t).join(', '))}</div>
+                    </div>
+                  </div>
+                  <div class="p-3 rounded border bg-light d-flex justify-content-between align-items-center gap-2 flex-wrap">
+                    <div class="d-flex align-items-center gap-2">
+                      <span class="material-symbols-outlined">description</span>
+                      <span class="small fw-bold">${escapeHtml(v.proof_original_name || 'No proof uploaded')}${kb}</span>
+                    </div>
+                    ${v.proof_filename ? `<a href="/api/admin/volunteers/${v.user_id}/proof" target="_blank" class="btn btn-ss-outline btn-sm py-1 px-3" style="min-height: 36px;"><span class="material-symbols-outlined icon-sm">visibility</span>View</a>` : ''}
+                  </div>
+                  ${rejBox}
+                </div>
+                <div class="d-flex gap-2 pt-2">
+                  <button type="button" class="btn btn-ss-secondary flex-fill" ${v.verification_status === 'verified' ? 'disabled' : ''} onclick="approveVol(${v.user_id})"><span class="material-symbols-outlined icon-sm">check_circle</span>Approve</button>
+                  <button type="button" class="btn btn-ss-danger-outline flex-fill" onclick="openRejectModal(${v.user_id}, '${safeName}')"><span class="material-symbols-outlined icon-sm">cancel</span>Reject</button>
+                </div>
+              </article>
+            </div>`;
+        }).join('');
+      } catch (err) {
+        showBanner('ver-alert', err.message, 'error');
+      }
+    }
+
+    async function approveVol(id) {
+      try {
+        const res = await apiFetch(`/api/admin/verifications/${id}/approve`, { method: 'POST' });
+        showBanner('ver-alert', res.message, 'success');
+        loadVerifications();
+      } catch (err) {
+        showBanner('ver-alert', err.message, 'error');
+      }
+    }
+
+    function openRejectModal(id, name) {
+      document.getElementById('reject-vol-id').value = id;
+      document.getElementById('reject-vol-name').textContent = name;
+      document.getElementById('reject-reason-input').value = '';
+      rejectModal.show();
+    }
+
+    document.getElementById('reject-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const id = document.getElementById('reject-vol-id').value;
+      const reason = document.getElementById('reject-reason-input').value.trim();
+      if (!reason) return;
+      try {
+        const res = await apiFetch(`/api/admin/verifications/${id}/reject`, {
+          method: 'POST',
+          body: { reason }
+        });
+        rejectModal.hide();
+        showBanner('ver-alert', res.message, 'warning');
+        loadVerifications();
+      } catch (err) {
+        showBanner('ver-alert', err.message, 'error');
+      }
+    });
+
+    document.querySelectorAll('[data-vstatus]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        currentFilter = btn.dataset.vstatus;
+        document.querySelectorAll('[data-vstatus]').forEach((b) => b.classList.toggle('active', b === btn));
+        loadVerifications();
+      });
+    });
+
+    loadCurrentUser();
+    loadVerifications();
+  </script>
+</body>
+</html>

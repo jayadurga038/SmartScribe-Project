@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>New Exam Request — SmartScribe</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Andika:wght@400;700&family=Fragment+Mono&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link href="/css/styles.css" rel="stylesheet">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="ss-header">
+    <nav class="navbar navbar-expand-md py-3">
+      <div class="container">
+        <a href="/student/dashboard" class="d-flex align-items-center gap-2 text-decoration-none">
+          <div class="ss-brand-icon"><span class="material-symbols-outlined" aria-hidden="true">edit_note</span></div>
+          <div>
+            <div class="ss-brand-title">SmartScribe</div>
+            <div class="ss-brand-sub">Student Portal</div>
+          </div>
+        </a>
+        <div class="d-flex align-items-center gap-3">
+          <a href="/student/dashboard" class="ss-nav-link">Dashboard</a>
+          <a href="/student/requests/new" class="ss-nav-link active" aria-current="page">New Request</a>
+          <span id="nav-user-name" class="small fw-bold d-none d-md-inline" style="color: var(--ss-text-muted);">Student</span>
+          <button type="button" data-logout-btn class="btn btn-ss-outline btn-sm py-1 px-3" style="min-height: 36px;">Sign Out</button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content" class="py-4 py-md-5">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-12 col-lg-9">
+          <section class="ss-card p-4 p-md-5">
+            <h1 class="h2 fw-bold mb-1">New Exam Assistance Request</h1>
+            <p class="mb-4" style="color: var(--ss-text-muted);">Provide your exam schedule and accommodation preferences so we can match a verified volunteer.</p>
+
+            <div id="nr-alert" class="d-none mb-4"></div>
+
+            <form id="nr-form" novalidate class="row g-3">
+              <div class="col-12 col-md-6">
+                <label for="nr-exam-name" class="form-label ss-label">Exam name <span class="text-danger">*</span></label>
+                <input id="nr-exam-name" type="text" class="form-control ss-input" required placeholder="e.g. Semester IV Final Examination">
+              </div>
+
+              <div class="col-12 col-md-6">
+                <label for="nr-subject" class="form-label ss-label">Subject <span class="text-danger">*</span></label>
+                <input id="nr-subject" type="text" class="form-control ss-input" required placeholder="e.g. Business Statistics">
+              </div>
+
+              <div class="col-12 col-md-6">
+                <label for="nr-date" class="form-label ss-label">Exam date <span class="text-danger">*</span></label>
+                <input id="nr-date" type="date" class="form-control ss-input" required>
+              </div>
+
+              <div class="col-12 col-md-6">
+                <label for="nr-session" class="form-label ss-label">Session <span class="text-danger">*</span></label>
+                <select id="nr-session" class="form-select ss-select" required>
+                  <option value="morning">Morning (09:30 AM – 12:30 PM)</option>
+                  <option value="afternoon">Afternoon (02:00 PM – 05:00 PM)</option>
+                  <option value="evening">Evening (05:30 PM – 08:00 PM)</option>
+                </select>
+              </div>
+
+              <div class="col-12 col-md-6">
+                <label for="nr-city" class="form-label ss-label">City <span class="text-danger">*</span></label>
+                <input id="nr-city" type="text" class="form-control ss-input" required placeholder="e.g. Pune">
+              </div>
+
+              <div class="col-12 col-md-6">
+                <label for="nr-centre" class="form-label ss-label">Exam centre <span class="text-danger">*</span></label>
+                <input id="nr-centre" type="text" class="form-control ss-input" required placeholder="e.g. Fergusson College Hall B">
+              </div>
+
+              <div class="col-12 col-md-6">
+                <label for="nr-language" class="form-label ss-label">Exam language <span class="text-danger">*</span></label>
+                <select id="nr-language" class="form-select ss-select" required>
+                  <option value="English">English</option>
+                  <option value="Hindi">Hindi</option>
+                  <option value="Marathi">Marathi</option>
+                  <option value="Tamil">Tamil</option>
+                  <option value="Bengali">Bengali</option>
+                </select>
+              </div>
+
+              <div class="col-12 col-md-6">
+                <label for="nr-level" class="form-label ss-label">Education level <span class="text-danger">*</span></label>
+                <select id="nr-level" class="form-select ss-select" required>
+                  <option value="secondary">Secondary (SSC / Class 10)</option>
+                  <option value="higher_secondary">Higher Secondary (HSC / Class 12)</option>
+                  <option value="undergraduate" selected>Undergraduate (Degree)</option>
+                  <option value="postgraduate">Postgraduate / Competitive</option>
+                </select>
+              </div>
+
+              <div class="col-12">
+                <fieldset>
+                  <legend class="fs-6 ss-label mb-2">Assistance needed <span class="text-danger">*</span></legend>
+                  <div class="row g-2">
+                    <div class="col-12 col-md-4">
+                      <label class="d-flex align-items-center gap-2 p-3 rounded border bg-white h-100" style="cursor: pointer;">
+                        <input type="radio" name="assistance_type" value="writing" class="form-check-input mt-0">
+                        <span class="ss-label">Writing only</span>
+                      </label>
+                    </div>
+                    <div class="col-12 col-md-4">
+                      <label class="d-flex align-items-center gap-2 p-3 rounded border bg-white h-100" style="cursor: pointer;">
+                        <input type="radio" name="assistance_type" value="reading" class="form-check-input mt-0">
+                        <span class="ss-label">Reading only</span>
+                      </label>
+                    </div>
+                    <div class="col-12 col-md-4">
+                      <label class="d-flex align-items-center gap-2 p-3 rounded border border-primary bg-light h-100" style="cursor: pointer;">
+                        <input type="radio" name="assistance_type" value="both" checked class="form-check-input mt-0">
+                        <span class="ss-label" style="color: var(--ss-primary);">Both (Write &amp; Read)</span>
+                      </label>
+                    </div>
+                  </div>
+                </fieldset>
+              </div>
+
+              <div class="col-12">
+                <div class="form-check">
+                  <input id="nr-stem" class="form-check-input" type="checkbox" style="width: 1.2rem; height: 1.2rem;">
+                  <label class="form-check-label ms-1" for="nr-stem">This is a Mathematics / Science (STEM) exam</label>
+                </div>
+              </div>
+
+              <div class="col-12 pt-3 border-top d-flex flex-wrap justify-content-end gap-2">
+                <a href="/student/dashboard" class="btn btn-ss-neutral">Cancel</a>
+                <button type="submit" id="nr-submit" class="btn btn-ss-primary px-4">
+                  <span class="material-symbols-outlined" aria-hidden="true">send</span>
+                  <span>Submit Request</span>
+                </button>
+              </div>
+            </form>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="ss-footer">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
+      <span class="ss-label">SmartScribe</span>
+      <span class="small" style="color: var(--ss-text-muted);">Making Exam Assistance Simple and Accessible.</span>
+    </div>
+  </footer>
+
+  <script src="/js/common.js"></script>
+  <script>
+    const dateInput = document.getElementById('nr-date');
+    const today = new Date();
+    const todayStr = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
+    dateInput.min = todayStr;
+
+    (async () => {
+      const user = await loadCurrentUser();
+      if (user && user.city) document.getElementById('nr-city').value = user.city;
+      if (user && user.education_level) document.getElementById('nr-level').value = user.education_level;
+    })();
+
+    document.getElementById('nr-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      hideBanner('nr-alert');
+      const assist = document.querySelector('input[name="assistance_type"]:checked');
+      const payload = {
+        exam_name: document.getElementById('nr-exam-name').value.trim(),
+        subject: document.getElementById('nr-subject').value.trim(),
+        exam_date: dateInput.value,
+        session_slot: document.getElementById('nr-session').value,
+        city: document.getElementById('nr-city').value.trim(),
+        exam_centre: document.getElementById('nr-centre').value.trim(),
+        exam_language: document.getElementById('nr-language').value,
+        education_level: document.getElementById('nr-level').value,
+        assistance_type: assist ? assist.value : 'both',
+        is_stem_subject: document.getElementById('nr-stem').checked
+      };
+
+      if (!payload.exam_name || !payload.subject || !payload.exam_date || !payload.city || !payload.exam_centre) {
+        return showBanner('nr-alert', 'Please fill in all required fields before submitting.', 'error');
+      }
+      if (payload.exam_date < todayStr) {
+        return showBanner('nr-alert', 'Exam date cannot be in the past. Please choose today or a future date.', 'error');
+      }
+
+      const btn = document.getElementById('nr-submit');
+      btn.disabled = true;
+      try {
+        const data = await apiFetch('/api/student/requests', { method: 'POST', body: payload });
+        showBanner('nr-alert', data.message, 'success');
+        setTimeout(() => { window.location.href = `/student/requests/${data.request.id}`; }, 900);
+      } catch (err) {
+        showBanner('nr-alert', err.message, 'error');
+        btn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
